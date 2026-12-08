@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Sunsigns — Partner Zodiac Compatibility</title>
+    <meta name="description" content="Find your zodiac sign and discover your three finest partner matches with relationship insights and positive &amp; negative traits." />
+    <meta property="og:title" content="Sunsigns — Partner Zodiac Compatibility" />
+    <meta property="og:description" content="Find your zodiac sign and discover your three finest partner matches with relationship insights and positive &amp; negative traits." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0a0e29" />
+    <link rel="icon" type="image/png" href="./img/ophiuchus.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <canvas id="night-sky" aria-hidden="true"></canvas>
+    <div id="root"></div>
+
+    <script>
+      window.__SUNSIGNS_ERR = '';
+      window.addEventListener('error', function (e) {
+        if (!window.__SUNSIGNS_ERR && e && e.message) {
+          window.__SUNSIGNS_ERR = e.message;
+        }
+      });
+    </script>
+    <script charset="UTF-8" src="./translate/ui.js"></script>
+    <script charset="UTF-8" src="./translate/signs-en.js"></script>
+    <script charset="UTF-8" src="./translate/signs-nl.js"></script>
+    <script charset="UTF-8" src="./translate/signs-eu-west.js"></script>
+    <script charset="UTF-8" src="./translate/signs-eu-east.js"></script>
+    <script charset="UTF-8" src="./translate/signs-world.js"></script>
+    <script charset="UTF-8" src="./signs/zodiac-data.js"></script>
+    <script charset="UTF-8" src="./js/nightsky.js"></script>
+    <script charset="UTF-8" src="./js/carousel.js"></script>
+    <script charset="UTF-8" src="./js/modals.js"></script>
+    <script charset="UTF-8" src="./js/views.js"></script>
+    <script charset="UTF-8" src="./js/ads.js"></script>
+    <script charset="UTF-8" src="./js/app.js"></script>
+    <script>
+      window.addEventListener('DOMContentLoaded', function () {
+        if (window.SUNSIGNS && window.SUNSIGNS.__ready) return;
+        var root = document.getElementById('root');
+        if (root && !root.innerHTML.trim()) {
+          var S = window.SUNSIGNS || {};
+          var missing = [];
+          if (!S.UI_TRANSLATIONS) missing.push('translate/ui.js');
+          if (!S.SIGNS_BY_LANG || !S.SIGNS_BY_LANG.en) missing.push('translate/signs-en.js');
+          if (!S.SIGNS) missing.push('signs/zodiac-data.js');
+          if (!S.createCarousel) missing.push('js/carousel.js');
+          if (!S.renderMatchesView) missing.push('js/views.js');
+          var msg = window.__SUNSIGNS_ERR || (missing.length ? 'Missing: ' + missing.join(', ') : 'Failed to initialize scripts.');
+          root.innerHTML = '<div style="padding:2rem;text-align:center;color:#e0e7ff;font-family:sans-serif;max-width:32rem;margin:4rem auto;background:rgba(255,255,255,0.06);border-radius:1rem;border:1px solid rgba(255,255,255,0.12)"><p style="margin-bottom:0.5rem;font-weight:600">Unable to load Sunsigns</p><p style="font-size:0.875rem;opacity:0.8">' + String(msg).replace(/</g, '&lt;') + '</p></div>';
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "Remix Sunsigns — Partner Planner",
+  "description": "Discover your zodiac sign, explore your three finest partner matches, and read positive and shadow traits for every sign.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
